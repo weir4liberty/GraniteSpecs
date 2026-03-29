@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+@theme {
+  --color-granite-950: #080f1e;
+  --color-granite-900: #0f172a;
+  --color-granite-800: #1e293b;
+  --color-granite-700: #334155;
+  --color-granite-600: #475569;
+  --color-granite-500: #64748b;
+  --color-granite-400: #94a3b8;
+  --color-granite-300: #cbd5e1;
+  --color-granite-100: #f1f5f9;
+  --color-amber-400: #fbbf24;
+  --color-amber-500: #f59e0b;
+  --color-amber-600: #d97706;
+}
+
+:root {
+  --background: #080f1e;
+  --foreground: #f1f5f9;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* High-contrast focus ring for accessibility */
+*:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 2px;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* Print styles for PDF */
+@media print {
+  * {
+    background: white !important;
+    background-color: white !important;
+    color: #111 !important;
+    border-color: #ccc !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body {
+    font-size: 11pt;
+    line-height: 1.5;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  /* Section headers */
+  [class*="bg-slate-800"] {
+    background-color: #f3f4f6 !important;
+    color: #111 !important;
+  }
+
+  /* Accent values (permit costs, key numbers) */
+  .text-amber-400,
+  .text-amber-300,
+  .text-amber-500 {
+    color: #92400e !important;
+    font-weight: 700;
+  }
+
+  /* Alert/warning boxes — keep visible with light tint and border */
+  [class*="bg-amber"],
+  [class*="bg-orange"],
+  [class*="bg-red"],
+  [class*="bg-green"],
+  [class*="bg-blue"] {
+    background-color: #f9fafb !important;
+    border: 1.5px solid #aaa !important;
+  }
+
+  /* Status badges */
+  [class*="bg-green-6"],
+  [class*="bg-green-7"] {
+    background-color: #d1fae5 !important;
+    color: #065f46 !important;
+  }
+  [class*="bg-orange-5"],
+  [class*="bg-amber-5"] {
+    background-color: #fef3c7 !important;
+    color: #78350f !important;
+  }
+  [class*="bg-red-6"],
+  [class*="bg-red-7"] {
+    background-color: #fee2e2 !important;
+    color: #7f1d1d !important;
+  }
+
+  /* Ensure cards have visible borders */
+  [class*="rounded"] {
+    border: 1px solid #d1d5db !important;
+    break-inside: avoid;
+  }
+
+  /* Page breaks */
+  h1, h2, h3 {
+    break-after: avoid;
+  }
+
+  /* Inline numbered step circles */
+  [class*="rounded-full"] {
+    border: 1px solid #666 !important;
+    color: #333 !important;
+  }
+
+  /* Hide decorative emoji-only elements from cluttering print */
+  header, footer {
+    display: none !important;
+  }
+
+  /* Ensure full width on print */
+  .max-w-2xl {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+
+  @page {
+    margin: 0.75in;
+    size: letter portrait;
+  }
+}
